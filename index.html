@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Side Project Graveyard 🪦</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Crimson+Text:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
+  <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+  <style>
+    :root {
+      --bg: #07070f;
+      --card: #0f0f1c;
+      --stone: #1e1e32;
+      --stone2: #161626;
+      --accent: #7c3aed;
+      --accent2: #a78bfa;
+      --dim: #4b4b72;
+      --text: #c4c4d8;
+      --muted: #6b6b90;
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Crimson Text', Georgia, serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── Particles ── */
+    #particles {
+      position: fixed; inset: 0;
+      pointer-events: none; z-index: 0;
+    }
+    .p {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0;
+      animation: rise var(--d) ease-in var(--delay) infinite;
+    }
+    @keyframes rise {
+      0%   { transform: translateY(100vh) scale(0); opacity: 0; }
+      8%   { opacity: .55; }
+      92%  { opacity: .12; }
+      100% { transform: translateY(-40px) scale(1); opacity: 0; }
+    }
+
+    /* ── Candles ── */
+    .candle { display: inline-block; animation: flicker 1.8s ease-in-out infinite; }
+    .candle:nth-child(2) { animation-delay: .4s; }
+    .candle:nth-child(3) { animation-delay: .9s; }
+    .candle:nth-child(4) { animation-delay: .2s; }
+    @keyframes flicker {
+      0%,100% { opacity: 1;   filter: drop-shadow(0 0 6px #f59e0b); }
+      33%      { opacity: .75; filter: drop-shadow(0 0 2px #f59e0b); }
+      66%      { opacity: .9;  filter: drop-shadow(0 0 10px #f59e0b); }
+    }
+
+    /* ── Header ── */
+    header {
+      position: relative; z-index: 1;
+      text-align: center;
+      padding: 64px 20px 48px;
+      background: radial-gradient(ellipse 70% 60% at 50% 0%, rgba(124,58,237,.18) 0%, transparent 80%);
+      border-bottom: 1px solid rgba(167,139,250,.15);
+    }
+    .moon {
+      position: absolute; top: 18px; right: 6%;
+      font-size: 2.6rem; opacity: .35;
+      animation: glow 5s ease-in-out infinite;
+    }
+    @keyframes glow {
+      0%,100% { filter: drop-shadow(0 0 10px #a78bfa); }
+      50%      { filter: drop-shadow(0 0 28px #a78bfa); }
+    }
+    .bat {
+      position: absolute; top: 24px; left: 7%;
+      font-size: 1.6rem; opacity: .25;
+      animation: bat-fly 8s ease-in-out infinite;
+    }
+    @keyframes bat-fly {
+      0%,100% { transform: translate(0,0) rotate(-5deg); }
+      50%      { transform: translate(12px,-8px) rotate(5deg); }
+    }
+    header h1 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(2rem, 6vw, 4.2rem);
+      font-weight: 900;
+      color: #fff;
+      text-shadow: 0 0 40px rgba(167,139,250,.5), 0 0 80px rgba(124,58,237,.2);
+      letter-spacing: .08em;
+      line-height: 1.2;
+    }
+    .subtitle {
+      margin-top: 14px;
+      font-size: 1.25rem;
+      color: var(--muted);
+      font-style: italic;
+    }
+    .header-icons {
+      margin-top: 20px;
+      font-size: 1.8rem;
+      letter-spacing: .6em;
+    }
+    .count-badge {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 6px 18px;
+      background: rgba(124,58,237,.15);
+      border: 1px solid rgba(167,139,250,.3);
+      border-radius: 999px;
+      font-family: 'Cinzel', serif;
+      font-size: .82rem;
+      color: var(--accent2);
+      letter-spacing: .05em;
+    }
+
+    /* ── Layout ── */
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 0 20px;
+      position: relative; z-index: 1;
+    }
+    .section-title {
+      font-family: 'Cinzel', serif;
+      font-size: 1.7rem;
+      color: var(--accent2);
+      text-align: center;
+      margin: 56px 0 30px;
+      display: flex; align-items: center; gap: 14px;
+    }
+    .section-title::before, .section-title::after {
+      content: '';
+      flex: 1; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    }
+
+    /* ── Form ── */
+    .form-card {
+      background: var(--card);
+      border: 1px solid rgba(167,139,250,.18);
+      border-radius: 14px;
+      padding: 42px;
+      box-shadow: 0 0 60px rgba(124,58,237,.08);
+    }
+    .form-group { margin-bottom: 22px; }
+    label {
+      display: block;
+      font-family: 'Cinzel', serif;
+      font-size: .82rem;
+      color: var(--accent2);
+      margin-bottom: 8px;
+      letter-spacing: .06em;
+    }
+    input, select, textarea {
+      width: 100%;
+      background: rgba(255,255,255,.04);
+      border: 1px solid rgba(167,139,250,.25);
+      border-radius: 8px;
+      padding: 12px 16px;
+      color: var(--text);
+      font-family: 'Crimson Text', serif;
+      font-size: 1.05rem;
+      transition: border-color .25s, box-shadow .25s;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent2);
+      box-shadow: 0 0 18px rgba(167,139,250,.18);
+    }
+    select option { background: #1a1a2e; }
+    textarea { min-height: 100px; resize: vertical; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    @media (max-width: 580px) {
+      .form-row { grid-template-columns: 1fr; }
+      .form-card { padding: 24px; }
+    }
+    .btn-submit {
+      width: 100%; padding: 16px;
+      background: linear-gradient(135deg, #7c3aed 0%, #5b21b6 100%);
+      border: none; border-radius: 8px;
+      color: #fff;
+      font-family: 'Cinzel', serif;
+      font-size: 1.1rem; font-weight: 700;
+      cursor: pointer; letter-spacing: .1em;
+      transition: transform .25s, box-shadow .25s;
+      box-shadow: 0 4px 24px rgba(124,58,237,.45);
+    }
+    .btn-submit:hover { transform: translateY(-2px); box-shadow: 0 8px 36px rgba(124,58,237,.65); }
+    .btn-submit:active { transform: none; }
+
+    /* ── Result ── */
+    #result-section { display: none; }
+    @keyframes rise-in {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .rise-in { animation: rise-in .7s ease-out forwards; }
+
+    /* ── Gravestone ── */
+    #gs-wrap { display: flex; justify-content: center; margin: 24px 0 8px; }
+
+    .gravestone {
+      position: relative;
+      width: 300px;
+      text-align: center;
+    }
+    .gs-body {
+      background: linear-gradient(170deg, #2a2a48 0%, #1a1a30 45%, #0e0e1c 100%);
+      border: 2px solid rgba(167,139,250,.28);
+      border-radius: 55% 55% 4px 4px / 28% 28% 4px 4px;
+      padding: 52px 30px 36px;
+      position: relative;
+      box-shadow:
+        0 0 0 1px rgba(255,255,255,.04) inset,
+        0 0 70px rgba(124,58,237,.18),
+        0 24px 60px rgba(0,0,0,.8);
+    }
+    .gs-body::before {
+      content: '';
+      position: absolute; inset: 10px;
+      border: 1px solid rgba(167,139,250,.1);
+      border-radius: 52% 52% 4px 4px / 26% 26% 4px 4px;
+      pointer-events: none;
+    }
+    /* stone texture */
+    .gs-body::after {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 60% 40% at 35% 15%, rgba(255,255,255,.03) 0%, transparent 60%),
+        radial-gradient(ellipse 40% 60% at 70% 75%, rgba(167,139,250,.04) 0%, transparent 60%);
+      border-radius: inherit;
+      pointer-events: none;
+    }
+    .gs-base {
+      width: 110%; margin-left: -5%;
+      height: 22px;
+      background: linear-gradient(180deg, #2a2a48, #1a1a30);
+      border: 2px solid rgba(167,139,250,.2);
+      border-top: none;
+      border-radius: 0 0 6px 6px;
+      box-shadow: 0 8px 30px rgba(0,0,0,.6);
+    }
+    .gs-rip {
+      font-family: 'Cinzel', serif;
+      font-size: 2rem; font-weight: 900;
+      color: #a78bfa;
+      text-shadow: 0 0 24px rgba(167,139,250,.6);
+      letter-spacing: .35em;
+      margin-bottom: 10px;
+    }
+    .gs-skull { font-size: 1.9rem; display: block; margin-bottom: 14px; }
+    .gs-name {
+      font-family: 'Cinzel', serif;
+      font-size: 1.25rem; font-weight: 700;
+      color: #e2e8f0;
+      margin-bottom: 8px;
+      word-break: break-word;
+      line-height: 1.3;
+    }
+    .gs-dates {
+      font-size: .95rem; color: #6b6b90;
+      margin-bottom: 14px; font-style: italic;
+    }
+    .gs-hr {
+      width: 55%; height: 1px; margin: 10px auto;
+      background: linear-gradient(90deg, transparent, rgba(167,139,250,.5), transparent);
+    }
+    .gs-cause {
+      font-family: 'Cinzel', serif;
+      font-size: .78rem; letter-spacing: .06em;
+      color: #7c6f9f; margin-bottom: 4px;
+    }
+    .gs-epitaph {
+      font-size: .98rem; font-style: italic;
+      color: #5a5a82; line-height: 1.55;
+      word-break: break-word; margin-top: 12px;
+    }
+    .gs-epitaph::before { content: '\201C'; }
+    .gs-epitaph::after  { content: '\201D'; }
+    .gs-candles { margin-top: 18px; font-size: 1.3rem; letter-spacing: .4em; }
+
+    /* ── Action buttons ── */
+    .actions {
+      display: flex; gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 26px; margin-bottom: 10px;
+    }
+    .btn-ghost {
+      padding: 11px 22px;
+      background: transparent;
+      border: 1px solid rgba(167,139,250,.4);
+      border-radius: 8px;
+      color: var(--accent2);
+      font-family: 'Cinzel', serif;
+      font-size: .82rem; letter-spacing: .05em;
+      cursor: pointer;
+      transition: background .25s, box-shadow .25s;
+    }
+    .btn-ghost:hover {
+      background: rgba(167,139,250,.1);
+      box-shadow: 0 0 24px rgba(167,139,250,.2);
+    }
+
+    /* ── Community Graveyard ── */
+    .graveyard-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 22px;
+      margin-bottom: 70px;
+    }
+    .mini-gs {
+      background: linear-gradient(170deg, #181828 0%, #0f0f1c 100%);
+      border: 1px solid rgba(167,139,250,.12);
+      border-radius: 48% 48% 4px 4px / 22% 22% 4px 4px;
+      padding: 28px 20px 22px;
+      text-align: center;
+      cursor: default;
+      transition: transform .3s, box-shadow .3s;
+      position: relative;
+      overflow: hidden;
+    }
+    .mini-gs::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 80% 50% at 50% 0%, rgba(167,139,250,.07) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .mini-gs:hover { transform: translateY(-5px) rotate(-1deg); box-shadow: 0 14px 44px rgba(124,58,237,.22); }
+    .mini-gs:nth-child(even):hover { transform: translateY(-5px) rotate(1deg); }
+    .mini-rip  { font-family:'Cinzel',serif; font-size:.85rem; color:var(--accent2); letter-spacing:.3em; margin-bottom:4px; }
+    .mini-name { font-family:'Cinzel',serif; font-size:.95rem; font-weight:700; color:#e2e8f0; margin-bottom:4px; }
+    .mini-dates{ font-size:.82rem; color:var(--dim); font-style:italic; margin-bottom:8px; }
+    .mini-cause{ font-size:.72rem; color:#4b4b6a; font-family:'Cinzel',serif; margin-bottom:8px; }
+    .mini-hr   { width:50%; height:1px; margin:6px auto; background:linear-gradient(90deg,transparent,rgba(167,139,250,.25),transparent); }
+    .mini-epitaph { font-size:.82rem; color:#3a3a58; font-style:italic; line-height:1.45; }
+    .mini-candle  { margin-top:10px; font-size:1rem; display:block; animation:flicker 2.2s ease-in-out infinite; }
+    .mini-gs:nth-child(2) .mini-candle { animation-delay:.5s; }
+    .mini-gs:nth-child(3) .mini-candle { animation-delay:1s; }
+    .mini-gs:nth-child(4) .mini-candle { animation-delay:.3s; }
+    .mini-gs:nth-child(5) .mini-candle { animation-delay:.8s; }
+    .mini-gs:nth-child(6) .mini-candle { animation-delay:.15s; }
+    .mini-gs:nth-child(7) .mini-candle { animation-delay:1.2s; }
+    .mini-gs:nth-child(8) .mini-candle { animation-delay:.6s; }
+
+    /* ── Toast ── */
+    .toast {
+      position: fixed; bottom: 28px; left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: #1a1a30;
+      border: 1px solid rgba(167,139,250,.4);
+      color: var(--accent2);
+      padding: 12px 26px;
+      border-radius: 8px;
+      font-family: 'Cinzel', serif; font-size: .85rem;
+      z-index: 999;
+      transition: transform .3s cubic-bezier(.34,1.56,.64,1);
+      box-shadow: 0 0 28px rgba(167,139,250,.25);
+      white-space: nowrap;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+
+    /* ── Fog strip ── */
+    .fog {
+      height: 48px;
+      background: linear-gradient(0deg, var(--bg) 0%, transparent 100%);
+      margin-top: -48px; position: relative; z-index: 2; pointer-events: none;
+    }
+
+    /* ── Footer ── */
+    footer {
+      position: relative; z-index: 1;
+      text-align: center;
+      padding: 36px 20px;
+      color: var(--dim);
+      font-style: italic; font-size: .9rem;
+      border-top: 1px solid rgba(167,139,250,.08);
+    }
+    footer p + p { margin-top: 6px; font-size: .78rem; }
+
+    /* ── Download canvas (off-screen render target) ── */
+    #dl-target {
+      position: fixed; left: -9999px; top: 0;
+      background: #07070f;
+      padding: 50px 60px;
+      display: flex; justify-content: center;
+    }
+  </style>
+</head>
+<body>
+
+<div id="particles"></div>
+
+<header>
+  <div class="moon">🌕</div>
+  <div class="bat">🦇</div>
+  <h1>
+    <span class="candle">🕯</span>
+    The Side Project<br>Graveyard
+    <span class="candle">🕯</span>
+  </h1>
+  <p class="subtitle">Where good ideas rest in peace… and bad ones too.</p>
+  <div class="header-icons">
+    <span class="candle">🕯</span>
+    <span>🪦</span>
+    <span class="candle">🕯</span>
+    <span>💀</span>
+    <span class="candle">🕯</span>
+  </div>
+  <div class="count-badge" id="count-badge">⚰️ &nbsp;9 projects interred so far</div>
+</header>
+
+<div class="container">
+
+  <h2 class="section-title">🪦 Bury Your Project</h2>
+
+  <div class="form-card">
+    <form id="theForm">
+      <div class="form-group">
+        <label>📛 Project Name</label>
+        <input type="text" id="f-name" placeholder="e.g. TaskMaster Pro" required autocomplete="off">
+      </div>
+      <div class="form-group">
+        <label>💀 Cause of Death</label>
+        <select id="f-cause" required>
+          <option value="" disabled selected>Select the manner of death…</option>
+          <option>Lost motivation</option>
+          <option>Got a real job</option>
+          <option>Scope creep</option>
+          <option>MVP never shipped</option>
+          <option>Competitor launched first</option>
+          <option>Tech debt killed it</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>🐣 Date Born</label>
+          <input type="date" id="f-born" required>
+        </div>
+        <div class="form-group">
+          <label>⚰️ Date Died</label>
+          <input type="date" id="f-died" required>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>📜 Final Words / Epitaph</label>
+        <textarea id="f-epitaph" placeholder="It was going to change the world… or at least make to-do lists look cooler."></textarea>
+      </div>
+      <button type="submit" class="btn-submit">⚰️ &nbsp;Inter This Project &nbsp;⚰️</button>
+    </form>
+  </div>
+
+  <!-- Result -->
+  <div id="result-section">
+    <h2 class="section-title">🪦 In Loving Memory</h2>
+
+    <div id="gs-wrap">
+      <div class="gravestone" id="gravestone">
+        <div class="gs-body">
+          <div class="gs-rip">R.I.P.</div>
+          <span class="gs-skull">💀</span>
+          <div class="gs-name"    id="gs-name"></div>
+          <div class="gs-dates"   id="gs-dates"></div>
+          <div class="gs-hr"></div>
+          <div class="gs-cause"   id="gs-cause"></div>
+          <div class="gs-hr"></div>
+          <div class="gs-epitaph" id="gs-epitaph"></div>
+          <div class="gs-candles">
+            <span class="candle">🕯</span>
+            <span class="candle">🕯</span>
+            <span class="candle">🕯</span>
+          </div>
+        </div>
+        <div class="gs-base"></div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="btn-ghost" onclick="downloadGravestone()">📥 Download Gravestone</button>
+      <button class="btn-ghost" onclick="copyTweet()">🐦 Copy Tweet</button>
+      <button class="btn-ghost" onclick="buryAnother()">⚰️ Bury Another</button>
+    </div>
+  </div>
+
+  <!-- Community -->
+  <h2 class="section-title">💀 The Community Graveyard</h2>
+  <div class="graveyard-grid" id="community"></div>
+
+</div>
+
+<div class="fog"></div>
+
+<footer>
+  <p>🪦 Every line of code written. Every dream deferred. This is your memorial. 🪦</p>
+  <p>Built with ❤️ and abandonment issues.</p>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<!-- Off-screen render node for html2canvas -->
+<div id="dl-target"></div>
+
+<script>
+// ── Particles ────────────────────────────────────────────
+const pc = document.getElementById('particles');
+for (let i = 0; i < 28; i++) {
+  const p = document.createElement('div');
+  p.className = 'p';
+  const size = 1.5 + Math.random() * 2.5;
+  const hue = Math.random() > .5 ? '#a78bfa' : '#c4b5fd';
+  Object.assign(p.style, {
+    left: Math.random() * 100 + 'vw',
+    width: size + 'px', height: size + 'px',
+    background: hue,
+    '--d': (9 + Math.random() * 14) + 's',
+    '--delay': (Math.random() * 12) + 's',
+  });
+  pc.appendChild(p);
+}
+
+// ── Community data ────────────────────────────────────────
+const community = [
+  {
+    name: 'TaskMaster Pro',
+    born: '2021', died: '2023',
+    cause: 'Scope creep',
+    epitaph: 'Started as a to-do list. Then needed AI, team sync, a blockchain backend, and AR. It became nothing.'
+  },
+  {
+    name: 'CryptoTracker.io',
+    born: '2021', died: '2022',
+    cause: 'Competitor launched first',
+    epitaph: 'Launched the day BTC hit $65k. Abandoned when it hit $16k. The market and the motivation crashed together.'
+  },
+  {
+    name: 'FitBot AI',
+    born: '2022', died: '2023',
+    cause: 'Lost motivation',
+    epitaph: 'An AI personal trainer that couldn\'t keep its own creator off the couch. The irony was not subtle.'
+  },
+  {
+    name: 'DevConnect',
+    born: '2019', died: '2020',
+    cause: 'Competitor launched first',
+    epitaph: '"It\'s like LinkedIn but for real developers." LinkedIn then launched LinkedIn for developers. RIP.'
+  },
+  {
+    name: 'TodoList Supreme',
+    born: '2020', died: '2022',
+    cause: 'MVP never shipped',
+    epitaph: 'The most beautiful to-do app ever designed. Still in Figma. Resting in prototype mode, undisturbed.'
+  },
+  {
+    name: 'ChainVote',
+    born: '2021', died: '2023',
+    cause: 'Tech debt killed it',
+    epitaph: 'Blockchain voting for the people. 47 smart contract audits later, still not ready. Democracy deferred.'
+  },
+  {
+    name: 'WriteFlow AI',
+    born: '2022', died: '2023',
+    cause: 'Got a real job',
+    epitaph: 'An AI writing assistant built before ChatGPT. Creator got a job at OpenAI. At least someone\'s dream shipped.'
+  },
+  {
+    name: 'SpeedyShop',
+    born: '2020', died: '2021',
+    cause: 'Scope creep',
+    epitaph: 'A simple Shopify clone. By month 3: live-stream shopping, AR try-on, crypto checkout. By month 6: nothing.'
+  },
+];
+
+// Render community
+const grid = document.getElementById('community');
+community.forEach(e => {
+  const el = document.createElement('div');
+  el.className = 'mini-gs';
+  el.innerHTML = `
+    <div class="mini-rip">R.I.P.</div>
+    <div class="mini-name">${e.name}</div>
+    <div class="mini-dates">${e.born} — ${e.died}</div>
+    <div class="mini-cause">☠ ${e.cause}</div>
+    <div class="mini-hr"></div>
+    <div class="mini-epitaph">"${e.epitaph}"</div>
+    <span class="mini-candle">🕯</span>
+  `;
+  grid.appendChild(el);
+});
+
+// Badge count = community + 1
+document.getElementById('count-badge').textContent =
+  `⚰️  ${community.length + 1} projects interred so far`;
+
+// ── Form ──────────────────────────────────────────────────
+let current = {};
+
+document.getElementById('theForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+
+  const name    = document.getElementById('f-name').value.trim();
+  const cause   = document.getElementById('f-cause').value;
+  const born    = document.getElementById('f-born').value;
+  const died    = document.getElementById('f-died').value;
+  const epitaph = document.getElementById('f-epitaph').value.trim();
+
+  current = { name, cause, born, died, epitaph };
+
+  document.getElementById('gs-name').textContent   = name;
+  document.getElementById('gs-dates').textContent  = fmt(born) + ' — ' + fmt(died);
+  document.getElementById('gs-cause').textContent  = '☠  ' + cause;
+  document.getElementById('gs-epitaph').textContent = epitaph || 'Gone too soon.';
+
+  const sec = document.getElementById('result-section');
+  sec.style.display = 'block';
+  sec.classList.remove('rise-in');
+  void sec.offsetWidth; // reflow
+  sec.classList.add('rise-in');
+
+  setTimeout(() => sec.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80);
+
+  // bump badge
+  document.getElementById('count-badge').textContent =
+    `⚰️  ${community.length + 2} projects interred so far`;
+});
+
+function fmt(s) {
+  if (!s) return '???';
+  const d = new Date(s + 'T12:00:00');
+  return d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+}
+
+// ── Download ──────────────────────────────────────────────
+function downloadGravestone() {
+  const src = document.getElementById('gravestone');
+
+  // Clone into off-screen container so we can set explicit bg
+  const target = document.getElementById('dl-target');
+  target.innerHTML = '';
+  const clone = src.cloneNode(true);
+  // Remove candle animation classes so html2canvas gets stable frame
+  clone.querySelectorAll('.candle').forEach(c => c.style.opacity = '1');
+  target.appendChild(clone);
+
+  html2canvas(target, {
+    backgroundColor: '#07070f',
+    scale: 2.5,
+    useCORS: true,
+    logging: false,
+    width: target.scrollWidth,
+    height: target.scrollHeight,
+  }).then(canvas => {
+    target.innerHTML = '';
+    const a = document.createElement('a');
+    a.download = `RIP-${current.name || 'project'}.png`;
+    a.href = canvas.toDataURL('image/png');
+    a.click();
+    toast('📥 Gravestone image downloaded!');
+  }).catch(() => {
+    target.innerHTML = '';
+    toast('⚠️ Download failed — try again.');
+  });
+}
+
+// ── Tweet ─────────────────────────────────────────────────
+function copyTweet() {
+  const { name, cause, born, died } = current;
+  const by = born ? new Date(born + 'T12:00:00').getFullYear() : '???';
+  const dy = died ? new Date(died + 'T12:00:00').getFullYear() : '???';
+  const text =
+    `RIP ${name} ${by}–${dy} 🪦\n` +
+    `Cause of death: ${cause}\n\n` +
+    `"Gone too soon. Shipped too late."\n\n` +
+    `#SideProjectGraveyard #buildinpublic #developer`;
+
+  navigator.clipboard.writeText(text).then(
+    () => toast('🐦 Tweet copied to clipboard!'),
+    () => {
+      // fallback
+      const ta = Object.assign(document.createElement('textarea'), { value: text });
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+      toast('🐦 Tweet copied to clipboard!');
+    }
+  );
+}
+
+// ── Bury another ─────────────────────────────────────────
+function buryAnother() {
+  document.getElementById('result-section').style.display = 'none';
+  document.getElementById('theForm').reset();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ── Toast ─────────────────────────────────────────────────
+let toastTimer;
+function toast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 3200);
+}
+</script>
+</body>
+</html>
